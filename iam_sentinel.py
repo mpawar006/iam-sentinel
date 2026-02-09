@@ -5,11 +5,10 @@ import sys
 
 def get_policy_suggestion(prompt):
     print(f"\n[REASONING] Asking Copilot for: {prompt}")
-    # Using the interactive 'gh copilot' agent to generate the suggestion
     try:
-        # We pass the prompt to gh copilot and capture the output
+        # UPDATED: Removed -t shell and formatted for the modern gh copilot suggest syntax
         result = subprocess.run(
-            ["gh", "copilot", "suggest", "-t", "shell", prompt],
+            ["gh", "copilot", "suggest", prompt],
             capture_output=False,
             text=True
         )
