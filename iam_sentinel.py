@@ -5,18 +5,17 @@ import sys
 
 def get_policy_suggestion(prompt):
     print(f"\n[REASONING] Asking Copilot for: {prompt}")
+    
+    # We follow the EXACT format requested by your CLI error message:
+    # gh copilot -i "suggest -p YOUR_PROMPT"
+    # We use single quotes to wrap the interactive string and double quotes for the prompt
+    cmd = f'gh copilot -i "suggest -p {prompt}"'
+    
     try:
-        # UPDATED: Using programmatic mode (-p) exclusively for script integration
-        # This allows the AI to suggest a command based on the prompt directly
-        result = subprocess.run(
-            ["gh", "copilot", "suggest", "-p", prompt],
-            capture_output=False,
-            text=True
-        )
-        return result
+        # Running the command exactly as suggested by the CLI error output
+        subprocess.run(cmd, shell=True)
     except Exception as e:
         print(f"❌ Error calling Copilot CLI: {e}")
-        return None
 
 def main():
     parser = argparse.ArgumentParser(description="IAM Sentinel - AI Least-Privilege Agent")
