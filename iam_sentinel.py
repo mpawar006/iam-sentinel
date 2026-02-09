@@ -6,10 +6,10 @@ import sys
 def get_policy_suggestion(prompt):
     print(f"\n[REASONING] Asking Copilot for: {prompt}")
     try:
-        # UPDATED: Adding the -i flag as suggested by the CLI error output
-        # This forces the interactive mode which seems required for your version
+        # UPDATED: Using programmatic mode (-p) exclusively for script integration
+        # This allows the AI to suggest a command based on the prompt directly
         result = subprocess.run(
-            ["gh", "copilot", "-i", "suggest", "-p", prompt],
+            ["gh", "copilot", "suggest", "-p", prompt],
             capture_output=False,
             text=True
         )
