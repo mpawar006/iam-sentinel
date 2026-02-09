@@ -6,9 +6,9 @@ import sys
 def get_policy_suggestion(prompt):
     print(f"\n[REASONING] Asking Copilot for: {prompt}")
     try:
-        # UPDATED: Removed -t shell and formatted for the modern gh copilot suggest syntax
+        # UPDATED: Using -p flag for the prompt as requested by your CLI version
         result = subprocess.run(
-            ["gh", "copilot", "suggest", prompt],
+            ["gh", "copilot", "suggest", "-p", prompt],
             capture_output=False,
             text=True
         )
