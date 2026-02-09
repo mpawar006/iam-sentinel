@@ -1,0 +1,8 @@
+{
+  "scenarios": {
+    "s3_read_write": "Create a least-privilege AWS IAM policy allowing an IAM user to list, read, and write objects specifically to a bucket named 'sentinel-data-storage' in us-east-1.",
+    "dynamo_app_access": "Generate a least-privilege AWS IAM policy for a web application to perform GetItem, PutItem, and Query operations only on the 'ProductionUsers' DynamoDB table.",
+    "lambda_logging": "Create an IAM execution role policy for an AWS Lambda function that needs to read from S3 and write logs to CloudWatch, following security best practices.",
+    "ec2_ebs_management": "Generate an IAM policy for an EC2 instance to allow it to attach and detach EBS volumes to itself for dynamic data processing."
+  }
+}
